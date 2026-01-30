@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <main>
+      <nav class="bg-primary">
+        <div class="d-flex justify-content-center">
+          <p class="text-white fs-2 fw-md pt-2">วัดค่า BMI</p>
+        </div>
+      </nav>
+
+      <div class="d-flex justify-content-center">
+        <div class="mt-5 shadow p-5 rounded-4 h-75 w-50"> <div class="">
+            <div>
+              <h5>ใส่ค่าน้ำหนักตัว (กิโลกรัม)</h5>
+              <input type="number" class="form-control" id="weightInput" />
+            </div>
+            <div class="mt-4">
+              <h5>ใส่ค่าส่วนสูง (เซนติเมตร)</h5>
+              <input type="number" class="form-control" id="heightInput" />
+            </div>
+            <button class="mt-4 btn btn-primary w-100" id="submitBtn">ยืนยัน</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center mt-5 flex-column align-items-center">
+        <div class="">
+          <h3>นี่คือค่า BMI ของคุณ</h3>
+        </div>
+        <div class="fs-1 fw-bold" id="answer">...</div>
+        <div class="fs-3" id="criteriaResult"></div>
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+ 
+      const heightInput = document.getElementById('heightInput');
+      const weightInput = document.getElementById('weightInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const answerBox = document.getElementById('answer');
+      const criteriaBox = document.getElementById('criteriaResult');
+
+      function calculateBMI() {
+        if (heightInput.value === "" || weightInput.value === "") {
+            alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+            return;
+        }
+
+        let heightCm = Number(heightInput.value);
+        let weightKg = Number(weightInput.value);
+
+        let heightM = heightCm / 100;
+
+        let bmi = weightKg / (heightM * heightM);
+
+        answerBox.innerText = bmi.toFixed(2);
+
+        let criteria = "";
+        let color = "";
+
+        if (bmi < 18.5) {
+            criteria = "ผอมเกินไป";
+            color = "orange";
+        } else if (bmi >= 18.5 && bmi <= 22.9) {
+            criteria = "น้ำหนักปกติ (สมส่วน)";
+            color = "green";
+        } else if (bmi >= 23 && bmi <= 24.9) {
+            criteria = "น้ำหนักเกิน (ท้วม)";
+            color = "#fbc02d"; 
+        } else {
+            criteria = "อ้วน";
+            color = "red";
+        }
+
+        
+        criteriaBox.innerText = criteria;
+        criteriaBox.style.color = color;
+      }
+      submitBtn.addEventListener('click', calculateBMI);
+    </script>
+  </body>
+</html>
